@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoWorld | Dijital Paleontoloji Üssü</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+   
+    <!-- Üst Sabit Menü (Navbar) -->
+    <header>
+        <div class="logo">🦖 DINO<span>WORLD</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Ana Sayfa</a></li>
+                
+                <!-- Jeolojik Çağlar Alt Menüsü -->
+                <li class="dropdown">
+                    <a href="#">Jeolojik Çağlar ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="trias.html">Trias Dönemi</a></li>
+                        <li><a href="jura.html">Jura Dönemi</a></li>
+                        <li><a href="kretasa.html">Kretase Dönemi</a></li>
+                    </ul>
+                </li>
+
+                <!-- Dino-Laboratuvar Alt Menüsü -->
+                <li class="dropdown">
+                    <a href="#">Dino-Laboratuvar ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="anatomi.html">Anatomi & Güç</a></li>
+                        <li><a href="beslenme.html">Beslenme Zinciri</a></li>
+                        <li><a href="boyut.html">Boyut Karşılaştırma</a></li>
+                    </ul>
+                </li>
+
+                <!-- Fosil Sahası Alt Menüsü -->
+                <li class="dropdown">
+                    <a href="#">Fosil Sahası ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="fosillesme.html">Fosilleşme Süreci</a></li>
+                        <li><a href="turkiye-kesifleri.html">Türkiye'deki Keşifler</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="quiz.html">Dino-Quiz</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. Karşılama Alanı (Hero) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Dinozor Taksonomisi Dijital El Kitabı</h2>
+            <h1>Prehistorik Archosauria Morfolojisi ve Biyomekanik Veriler</h1>
+            <p>Trias, Jura ve Kretase dönemlerine ait omurgalı fosil kayıtlarının, taksonomik sınıflandırmaların ve paleoekolojik verilerin kişisel bir perspektifle derlendiği dijital rehber. Sistematik morfoloji incelemelerine ve dönem analizlerine yukarıdaki panellerden erişilebilir.</p>
+            <a href="#kesif-galerisi" class="cta-btn">Keşfe Başla ❯</a>
+        </div>
+    </section>
+
+    <!-- 2. Öne Çıkan Dinozorlar Galerisi -->
+    <section id="kesif-galerisi" class="gallery-section">
+        <div class="section-title">
+            <h2>Öne Çıkan Türler</h2>
+            <p>Laboratuvarda incelenen en popüler prehistorik canlılar</p>
+        </div>
+
+        <div class="dino-container">
+            <!-- Kart 1: T-Rex -->
+            <div class="dino-card">
+                <div class="badge carnivore">Etçil</div>
+                <div class="card-image-placeholder"><img src="images/trex.jpg"></div> <!-- İleride buraya resim <img src="..."> etiketiyle gelecek -->
+                <h3>Tyrannosaurus Rex</h3>
+                <p class="dino-period">Geç Kretase Dönemi</p>
+                <p class="dino-desc">Tarihin gördüğü en muazzam çene basıncına sahip, ekosistemin zirvesindeki süper avcı.</p>
+                <a href="anatomi.html" class="detail-btn">Verileri İncele</a>
+            </div>
+
+            <!-- Kart 2: Triceratops -->
+            <div class="dino-card">
+                <div class="badge herbivore">Otçul</div>
+                <div class="card-image-placeholder"><img src="images/trice.jpg"></div>
+                <h3>Triceratops</h3>
+                <p class="dino-period">Geç Kretase Dönemi</p>
+                <p class="dino-desc">Üç korkunç boynuzu ve devasa baş kalkanıyla T-Rex'e meydan okuyabilen ikonik otçul dev.</p>
+                <a href="anatomi.html" class="detail-btn">Verileri İncele</a>
+            </div>
+
+            <!-- Kart 3: Brachiosaurus -->
+            <div class="dino-card">
+                <div class="badge herbivore">Otçul</div>
+                <div class="card-image-placeholder"><img src="images/Brachiosaurus.jpg"></div>
+                <h3>Brachiosaurus</h3>
+                <p class="dino-period">Geç Jura Dönemi</p>
+                <p class="dino-desc">Bir apartman boyundaki yüksekliğiyle ağaçların en tepesindeki iğne yapraklarla beslenen devasa sauropod.</p>
+                <a href="anatomi.html" class="detail-btn">Verileri İncele</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. İnteraktif Boyut Karşılaştırma Laboratuvarı -->
+    <section id="boyut-laboratuvari" class="simulator-section">
+        <div class="section-title">
+            <h2>Boyut Karşılaştırma Üssü</h2>
+            <p>Seçtiğin dinozorun bir insanın yanında ne kadar devasa durduğunu canlı gör</p>
+        </div>
+
+        <div class="simulator-container">
+            <!-- Simülasyon Görsel Alanı -->
+            <div class="sim-display">
+                <div class="sim-object human">🧍‍♂️ <p>İnsan (1.8m)</p></div>
+                <div class="sim-object dinosaur" id="sim-dino">🦖 <p id="sim-dino-name">T-Rex (12m)</p></div>
+            </div>
+
+            <!-- Kontrol Paneli -->
+            <div class="sim-controls">
+                <label for="dino-select">İncelenecek Tür Seçin:</label>
+                <select id="dino-select" onchange="guncelleSimulasyon()">
+                    <option value="trex">Tyrannosaurus Rex (12 Metre)</option>
+                    <option value="raptor">Velociraptor (2 Metre)</option>
+                    <option value="brachio">Brachiosaurus (26 Metre)</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Alt Bilgi -->
+    <footer>
+        <p>&copy; 2026 DinoWorld Laboratuvarı | Gelişmiş Web Geliştirme Projesi | 2026 Alev Orman </p>
+    </footer>
+
+    <!-- İmleç ve Simülatör Mekaniği İçin JavaScript Kodları -->
+    <script>
+        // 1. İmleç Takip Kodu
+        const cursor = document.querySelector('.dino-cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.top = e.pageY + 'px';
+            cursor.style.left = e.pageX + 'px';
+        });
+
+        // 2. İnteraktif Boyut Değiştirme Kodu
+        function guncelleSimulasyon() {
+            const secilenDino = document.getElementById('dino-select').value;
+            const dinoGorseli = document.getElementById('sim-dino');
+            const dinoIsmi = document.getElementById('sim-dino-name');
+
+            if(secilenDino === 'trex') {
+                dinoGorseli.style.transform = 'scale(2.2)';
+                dinoIsmi.innerText = 'T-Rex (12m)';
+            } else if(secilenDino === 'raptor') {
+                dinoGorseli.style.transform = 'scale(0.8)';
+                dinoIsmi.innerText = 'Velociraptor (2m)';
+            } else if(secilenDino === 'brachio') {
+                dinoGorseli.style.transform = 'scale(3.8)';
+                dinoIsmi.innerText = 'Brachiosaurus (26m)';
+            }
+        }
+        // Sayfa ilk açıldığında T-Rex boyutunu ayarla
+        window.onload = guncelleSimulasyon;
+    </script>
+</body>
+</html>

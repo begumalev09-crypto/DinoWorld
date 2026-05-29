@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoWorld - Dino-Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+   <!-- Üst Sabit Menü (Navbar) -->
+    <header>
+        <div class="logo">🦖 DINO<span>WORLD</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Jeolojik Çağlar ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="trias.html">Trias Dönemi</a></li>
+                        <li><a href="jura.html">Jura Dönemi</a></li>
+                        <li><a href="kretasa.html">Kretase Dönemi</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Dino-Laboratuvar ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="anatomi.html">Anatomi & Güç</a></li>
+                        <li><a href="beslenme.html">Beslenme Zinciri</a></li>
+                        <li><a href="boyut.html">Boyut Karşılaştırma</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Fosil Sahası ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="fosillesme.html">Fosilleşme Süreci</a></li>
+                        <li><a href="turkiye-kesifleri.html">Türkiye'deki Keşifler</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="quiz.html" class="active">Dino-Quiz</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="quiz-container">
+        
+        <!-- 🎯 QUIZ ÜST PANEL -->
+        <div class="quiz-header-panel">
+            <div class="quiz-status"> PALEONTOLOJİK YETERLİLİK TESTİ</div>
+            <h1>DINO-QUIZ: DEVLERİN İZİNDE</h1>
+            <p>Mesozoik bilgilerini test et ve gerçek bir paleontolog olup olmadığını kanıtla!</p>
+        </div>
+
+        <!-- SORULAR ALANI -->
+        <div class="quiz-box">
+
+            <!-- SORU 1 -->
+            <div class="question-card" data-correct="b">
+                <h3>Soru 1: Dünya üzerinde yürümüş gelmiş geçmiş en ağır Sauropod (titan) dinozor hangisidir?</h3>
+                <div class="options-list">
+                    <button class="option-btn" data-ans="a">A) Brachiosaurus</button>
+                    <button class="option-btn" data-ans="b">B) Argentinosaurus</button>
+                    <button class="option-btn" data-ans="c">C) Diplodocus</button>
+                    <button class="option-btn" data-ans="d">D) Spinosaurus</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- SORU 2 -->
+            <div class="question-card" data-correct="c">
+                <h3>Soru 2: Kastamonu çevresinde fosilleri bulunan ve Geç Kretase denizlerinde hüküm süren dev deniz sürüngeni hangisidir?</h3>
+                <div class="options-list">
+                    <button class="option-btn" data-ans="a">A) Megalodon</button>
+                    <button class="option-btn" data-ans="b">B) Plesiosaurus</button>
+                    <button class="option-btn" data-ans="c">C) Mosasaurus</button>
+                    <button class="option-btn" data-ans="d">D) Ichthyosaurus</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- SORU 3 -->
+            <div class="question-card" data-correct="a">
+                <h3>Soru 3: Fosilleşme sürecinde (Permineralizasyon) kemiklerin milyonlarca yıl korunmasını sağlayan en kritik ilk aşama hangisidir?</h3>
+                <div class="options-list">
+                    <button class="option-btn" data-ans="a">A) Ani gömülme ve havayla temasın kesilmesi</button>
+                    <button class="option-btn" data-ans="b">B) Kemiğin güneş altında kuruması</button>
+                    <button class="option-btn" data-ans="c">C) Lavların altında erimesi</button>
+                    <button class="option-btn" data-ans="d">D) Yırtıcılar tarafından etinin yenmesi</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- SORU 4 -->
+            <div class="question-card" data-correct="d">
+                <h3>Soru 4: Karasal yırtıcılar arasında T-Rex'ten bile daha uzun olan ve sırtında devasa bir yelken taşıyan nehir avcısı hangisidir?</h3>
+                <div class="options-list">
+                    <button class="option-btn" data-ans="a">A) Velociraptor</button>
+                    <button class="option-btn" data-ans="b">B) Giganotosaurus</button>
+                    <button class="option-btn" data-ans="c">C) Allosaurus</button>
+                    <button class="option-btn" data-ans="d">D) Spinosaurus</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- SONUÇ PANELİ -->
+            <div class="quiz-result-box" id="resultBox">
+                <h2>Simülasyon Tamamlandı!</h2>
+                <p id="resultText">Skorun hesaplanıyor...</p>
+                <button class="reset-btn" onclick="resetQuiz()">Testi Yeniden Başlat</button>
+            </div>
+
+        </div>
+
+    </main>
+    <!-- Footer / Alt Bilgi -->
+    <footer>
+        <p>&copy; 2026 DinoWorld Laboratuvarı | Gelişmiş Web Geliştirme Projesi | 2026 Alev Orman </p>
+    </footer>
+
+    <!-- 🧠 INTERAKTİF QUIZ MOTORU (JAVASCRIPT) -->
+    <script>
+        document.querySelectorAll('.question-card').forEach(card => {
+            const buttons = card.querySelectorAll('.option-btn');
+            const feedback = card.querySelector('.feedback');
+            const correctAnswer = card.getAttribute('data-correct');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Eğer bu soruya daha önce cevap verildiyse tıklamayı engelle
+                    if(card.classList.contains('answered')) return;
+
+                    card.classList.add('answered');
+                    const selectedAnswer = btn.getAttribute('data-ans');
+
+                    if(selectedAnswer === correctAnswer) {
+                        btn.classList.add('correct');
+                        feedback.innerText = "✓ Doğru Analiz! Mineralleriniz tıkır tıkır işliyor.";
+                        feedback.classList.add('text-correct');
+                    } else {
+                        btn.classList.add('wrong');
+                        feedback.innerText = `✗ Hatalı Veri! Doğru Cevap: ${correctAnswer.toUpperCase()} şıkkı olmalıydı.`;
+                        feedback.classList.add('text-wrong');
+                        
+                        // Doğru olan şıkkı da yeşil yap ki kullanıcı görsün
+                        card.querySelector(`[data-ans="${correctAnswer}"]`).classList.add('correct');
+                    }
+
+                    checkQuizStatus();
+                });
+            });
+        });
+
+        function checkQuizStatus() {
+            const totalQuestions = document.querySelectorAll('.question-card').length;
+            const answeredQuestions = document.querySelectorAll('.question-card.answered').length;
+            const correctAnswers = document.querySelectorAll('.option-btn.correct.wrong-sibling, .option-btn.correct:not(.wrong)').length; 
+            
+            // Gerçekten tıklanan doğru sayısını bulmak için basit bir filtre
+            let score = 0;
+            document.querySelectorAll('.question-card').forEach(card => {
+                const correctLetter = card.getAttribute('data-correct');
+                const selectedBtn = card.querySelector(`.option-btn[data-ans="${correctLetter}"].correct`);
+                // Eğer kartta yanlış şıkka basılmadıysa ve doğru şık seçildiyse skoru artır
+                if(selectedBtn && !card.querySelector('.option-btn.wrong')) {
+                    score++;
+                }
+            });
+
+            if(answeredQuestions === totalQuestions) {
+                const resultBox = document.getElementById('resultBox');
+                const resultText = document.getElementById('resultText');
+                resultBox.style.display = 'block';
+                
+                let title = "";
+                if(score === totalQuestions) title = "👑 Kusursuz Paleontolog!";
+                else if(score >= totalQuestions / 2) title = "🔎 Kıdemli Asistan";
+                else title = "⛏️ Çaylak Kaşif";
+
+                resultText.innerHTML = `Toplam <strong>${totalQuestions}</strong> soruda <strong>${score}</strong> doğru yaptın.<br><br>Unvanın: <strong>${title}</strong>`;
+                resultBox.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.remove('answered');
+                card.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.className = 'option-btn';
+                });
+                const feedback = card.querySelector('.feedback');
+                feedback.innerText = '';
+                feedback.className = 'feedback';
+            });
+            document.getElementById('resultBox').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

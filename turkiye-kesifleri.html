@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoWorld - Türkiye'deki Keşifler</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+   <!-- Üst Sabit Menü (Navbar) -->
+    <header>
+        <div class="logo">🦖 DINO<span>WORLD</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Jeolojik Çağlar ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="trias.html">Trias Dönemi</a></li>
+                        <li><a href="jura.html">Jura Dönemi</a></li>
+                        <li><a href="kretasa.html">Kretase Dönemi</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Dino-Laboratuvar ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="anatomi.html">Anatomi & Güç</a></li>
+                        <li><a href="beslenme.html">Beslenme Zinciri</a></li>
+                        <li><a href="boyut.html">Boyut Karşılaştırma</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="" class="active">Fosil Sahası ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="fosillesme.html">Fosilleşme Süreci</a></li>
+                        <li><a href="turkiye-kesifleri.html">Türkiye'deki Keşifler</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="quiz.html">Dino-Quiz</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="discovery-container">
+        
+        <!-- 🗺️ ANADOLU JEOLOJİK ARŞİV ÜST PANEL -->
+        <div class="discovery-header-panel">
+            <div class="discovery-status"> ANADOLU PALEONTOLOJİK TARAMALARI</div>
+            <h1>ANADOLU'NUN GİZLİ DEVLERİ</h1>
+            <p>Türkiye Topraklarında Keşfedilen Prehistorik Canlılar ve Fosil Sahası Raporları</p>
+        </div>
+
+        <!-- 📂 KAZI RAPORLARI (GRID DÜZENİ) -->
+        <div class="discovery-grid">
+
+            <!-- RAPOR 1: MARAŞ FİLİ -->
+            <div class="discovery-card">
+                <div class="card-badge">KAZI RAPORU #01</div>
+                <div class="discovery-img-box">
+                    <img src="img/maras-fili.jpg" alt="Kahramanmaraş Gâvur Gölü Fili">
+                </div>
+                <h2>Kahramanmaraş Gâvur Gölü Devleri</h2>
+                <p class="discovery-meta"><strong>Dönem:</strong> Pleistosen <strong>Tür:</strong> Elephas antiquus</p>
+                <p>
+                    Kahramanmaraş Gâvur Gölü'nde yapılan kazılarda, günümüz Asya fillerinin neredeyse iki katı büyüklüğünde olan ve nesli tükenmiş <strong>Düz Dişli Dev Fillere</strong> ait neredeyse eksiksiz iskeletler bulundu. Bu dev canlılar, Anadolu'nun bir zamanlar muazzam sulak alanlara ev sahipliği yaptığının en büyük kanıtı.
+                </p>
+                <div class="discovery-location">📍 Konum: Kahramanmaraş / MTA Müzesi</div>
+            </div>
+
+            <!-- RAPOR 2: ÇANKIRI FOSİL YATAĞI -->
+            <div class="discovery-card">
+                <div class="card-badge">KAZI RAPORU #02</div>
+                <div class="discovery-img-box">
+                    <img src="img/cankiri-fosil.jpg" alt="Çankırı Çorakyerler Kazı Sahası">
+                </div>
+                <h2>Çankırı Çorakyerler Lokasyonu</h2>
+                <p class="discovery-meta"><strong>Dönem:</strong> Geç Miyosen (~8 Milyon Yıl Önce)</p>
+                <p>
+                    Dünya paleontoloji literatüründe çok önemli bir yere sahip olan Çorakyerler'de; kılıç dişli kedilerden, üç toynaklı prehistorik atlara, dev gergedanlardan kuyruksuz maymunlara kadar binlerce fosil çıkarıldı. Anadolu'nun o dönemlerde tam bir Afrika savanası iklimine sahip olduğunu gösteriyor.
+                </p>
+                <div class="discovery-location">📍 Konum: Çankırı / Ankara Üniversitesi Arşivi</div>
+            </div>
+
+            <!-- RAPOR 3: DENİZLİ İNSANI VE FAUNASI -->
+            <div class="discovery-card">
+                <div class="card-badge">KAZI RAPORU #03</div>
+                <div class="discovery-img-box">
+                    <img src="img/denizli-mamut.jpg" alt="Denizli Kocabaş Fosil Sahası">
+                </div>
+                <h2>Denizli Kocabaş Fosil Sahası</h2>
+                <p class="discovery-meta"><strong>Dönem:</strong> Pleistosen (~1.2 Milyon Yıl Önce)</p>
+                <p>
+                    Denizli'de traverten ocaklarında tesadüfen bulunan ve Türkiye'nin ilk arkaik insan fosili olan "Kocabaş İnsanı" ile birlikte, aynı sahada yaşamış dev <strong>mamutlara</strong>, prehistorik geyiklere ve gergedanlara ait fosiller bulundu. Burası Anadolu'daki göç yollarını aydınlatan küresel bir merkez.
+                </p>
+                <div class="discovery-location">📍 Konum: Denizli / Denizli Müzesi</div>
+            </div>
+
+            <!-- RAPOR 4: KASTAMONU DENİZ CANAVARLARI -->
+            <div class="discovery-card">
+                <div class="card-badge">KAZI RAPORU #04</div>
+                <div class="discovery-img-box">
+                    <img src="img/kastamonu-mosasaurus.jpg" alt="Kastamonu Mosasaurus Fosili">
+                </div>
+                <h2>Kastamonu Deniz Canavarları</h2>
+                <p class="discovery-meta"><strong>Dönem:</strong> Geç Kretase (~70 Milyon Yıl Önce) <strong>Tür:</strong> Mosasauridae</p>
+                <p>
+                    Mesozoik Zaman'da Anadolu'nun büyük kısmı Tethys Okyanusu altındaydı. Kastamonu çevresindeki kayaçlarda, okyanusların korkulu rüyası olan dev <strong>Mosasaurus</strong> ve uzun boyunlu <strong>Plesiosaurus</strong> gibi deniz sürüngenlerinin diş ve omur kemikleri keşfedildi. Bir zamanlar bizim denizlerimizde yüzüyorlardı!
+                </p>
+                <div class="discovery-location">📍 Konum: Kastamonu / MTA Genel Müdürlüğü</div>
+            </div>
+
+            <!-- RAPOR 5: HAYMANA DİNOZOR YUMURTALARI -->
+            <div class="discovery-card">
+                <div class="card-badge">KAZI RAPORU #05</div>
+                <div class="discovery-img-box">
+                    <img src="img/haymana-egg.jpg" alt="Ankara Haymana Dinozor Yumurtası Kabukları">
+                </div>
+                <h2>Ankara Haymana Fosil Kabukları</h2>
+                <p class="discovery-meta"><strong>Dönem:</strong> Geç Kretase (~66 Milyon Yıl Önce)</p>
+                <p>
+                    Ankara'nın Haymana havzasında yapılan jeolojik incelemelerde, Geç Kretase dönemine tarihlenen üst rütbeli dinozorlara (muhtemelen Theropod veya Sauropod grubu) ait <strong>fosilleşmiş yumurta kabuğu parçaları</strong> tespit edildi. Bu keşif, dinozorların Anadolu karalarında ürediğine dair en somut ipuçlarından biridir.
+                </p>
+                <div class="discovery-location">📍 Konum: Ankara / Jeoloji Mühendisliği Arşivleri</div>
+            </div>
+
+            <!-- RAPOR 6: İSTANBUL'UN PREHİSTORİK BALİNALARI -->
+            <div class="discovery-card">
+                <div class="card-badge">KAZI RAPORU #06</div>
+                <div class="discovery-img-box">
+                    <img src="img/istanbul-whale.jpg" alt="İstanbul Balina Fosili">
+                </div>
+                <h2>İstanbul Yosunlu Balina Kalıntıları</h2>
+                <p class="discovery-meta"><strong>Dönem:</strong> Miyosen Dönemi (~10 Milyon Yıl Önce)</p>
+                <p>
+                    İstanbul'un Avrupa yakasındaki taş ocaklarında ve kazı çalışmalarında, günümüz balinalarının ilkel atalarına ait devasa çene ve kaburga kemikleri bulundu. Milyonlarca yıl önce İstanbul ve çevresinin, sıcak ve derin bir prehistorik denizin tam merkezinde yer aldığını bu deniz memelileri kanıtlıyor.
+                </p>
+                <div class="discovery-location">📍 Konum: İstanbul / İstanbul Üniversitesi Jeoloji Müzesi</div>
+            </div>
+
+        </div>
+
+    </main>
+    <!-- Footer / Alt Bilgi -->
+    <footer>
+        <p>&copy; 2026 DinoWorld Laboratuvarı | Gelişmiş Web Geliştirme Projesi | 2026 Alev Orman </p>
+    </footer>
+
+</body>
+</html>

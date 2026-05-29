@@ -1,0 +1,1886 @@
+/* ==========================================================================
+   1. RENK PALETİ VE DEĞİŞKENLER (Görsel Anayasa)
+   ========================================================================== */
+:root {
+    --ana-yesil: #3e5e38;        /* Seçtiğin o harika mat orman yeşili */
+    --soluk-yesil: #557a4e;      /* Buton hover ve detay renkleri */
+    --kemik-rengi: #d4ccb6;      /* Fosil ve antik belge tonu (Yazılar için) */
+    --arka-plan: #1e2220;        /* Gözü yormayan derin mat füme */
+    --kart-plan: #272c29;        /* Kartlar ve kutular için hafif açık ton */
+    --yazi-rengi: #e0e0e0;       /* Standart okunabilir açık gri */
+}
+
+/* ==========================================================================
+   2. GENEL AYARLAR VE ÖZEL İMLEÇ (Cursor)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Sayfa içi geçişlerin akıcı kayması için */
+}
+
+html, body {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'><path d='M22 11V3h-8v2h4v2h-2v2h-2v2h-2v2H8v-2H6V9H4V7H2v8h2v2h2v2h2v2h2v2h2v-2h2v-2h2v-2h2v-2h2v-2h2zm-12 2H8v-2h2v2zm4-4h-2V7h2v2z' fill='%233e5e38'/></svg>"), auto !important;
+}
+
+
+/* ==========================================================================
+   3. ÜST SABİT MENÜ (Navbar & Dropdown)
+   ========================================================================== */
+header {
+    background-color: rgba(30, 34, 32, 0.95); /* Hafif şeffaf mat arka plan */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    border-bottom: 2px solid var(--ana-yesil);
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--kemik-rengi);
+    letter-spacing: 2px;
+}
+
+header .logo span {
+    color: var(--ana-yesil);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--yazi-rengi);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links .active {
+    color: var(--ana-yesil);
+}
+
+/* ▾ Alt Menü Mekanizmaları */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--kart-plan);
+    list-style: none;
+    padding: 10px 0;
+    min-width: 180px;
+    border-radius: 4px;
+    border: 1px solid var(--ana-yesil);
+    display: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 8px 20px;
+    font-size: 14px;
+}
+
+.dropdown-menu li a:hover {
+    background-color: var(--ana-yesil);
+    color: #fff;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* ==========================================================================
+   4. KARŞILAMA ALANI (Hero Section)
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    /* Derinlik katması için karanlık gradyan ve doğa görseli */
+    background: linear-gradient(to right, rgba(30,34,32,0.9), rgba(30,34,32,0.4)), 
+                url('https://images.unsplash.com/photo-1532187863486-abf9d39d6618?q=80') center/cover;
+    margin-top: 60px;
+}
+
+.hero-content h2 {
+    color: var(--ana-yesil);
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-size: 45px;
+    color: var(--kemik-rengi);
+    margin-bottom: 20px;
+}
+
+.hero-content .highlight {
+    border-bottom: 3px solid var(--ana-yesil);
+}
+
+.hero-content p {
+    max-width: 500px;
+    font-size: 16px;
+    color: #b0b0b0;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.cta-btn {
+    display: inline-block;
+    background-color: var(--ana-yesil);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+    background-color: var(--soluk-yesil);
+}
+
+/* ==========================================================================
+   5. ÖNE ÇIKAN DİNOZORLAR (Galeri & Kart Tasarımları)
+   ========================================================================== */
+.gallery-section {
+    padding: 80px 10%;
+    background-color: var(--arka-plan);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: var(--kemik-rengi);
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--soluk-yesil);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.dino-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.dino-card {
+    background-color: var(--kart-plan);
+    border: 1px solid #323835;
+    border-radius: 8px;
+    padding: 25px;
+    width: 320px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.dino-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--ana-yesil);
+}
+
+.badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.carnivore { background-color: #7a2e2e; color: #ffb3b3; }
+.herbivore { background-color: #2e613c; color: #b3ffc9; }
+
+/* 🖼️ Gerçek Resimler Geldikten Sonra da Kusursuz Duracak Alan */
+.card-image-placeholder {
+    height: 160px;
+    background-color: #1a1d1b;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    margin-bottom: 20px;
+    border: 1px dashed var(--soluk-yesil);
+    overflow: hidden; /* Eğer içine img etiketi koyarsan taşmasın diye */
+}
+
+/* Eğer ileride placeholder içine <img> eklersen tam oturması için: */
+.card-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dino-card h3 {
+    color: var(--kemik-rengi);
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.dino-period {
+    color: var(--ana-yesil);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.dino-desc {
+    font-size: 14px;
+    color: #a0a8a4;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    height: 70px;
+    overflow: hidden;
+}
+
+.detail-btn {
+    display: block;
+    text-align: center;
+    background-color: transparent;
+    color: var(--kemik-rengi);
+    border: 1px solid var(--ana-yesil);
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.detail-btn:hover {
+    background-color: var(--ana-yesil);
+    color: white;
+}
+
+/* ==========================================================================
+   6. İNTERAKTİF BOYUT KARŞILAŞTIRMA LABI
+   ========================================================================== */
+.simulator-section {
+    padding: 80px 10%;
+    background-color: #161917;
+    border-top: 1px solid #272c29;
+}
+
+.simulator-container {
+    background-color: var(--kart-plan);
+    border: 2px solid var(--ana-yesil);
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.sim-display {
+    height: 350px;
+    background-color: #111312;
+    border: 1px solid #323835;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 80px;
+    padding-bottom: 40px;
+    overflow: hidden;
+    position: relative;
+    /* Laboratuvar Izgara (Grid) Deseni */
+    background-image: linear-gradient(rgba(62, 94, 56, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(62, 94, 56, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.sim-object {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 60px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Yaylanma efekti */
+}
+
+.sim-object p {
+    font-size: 12px;
+    color: var(--kemik-rengi);
+    margin-top: 10px;
+    background: rgba(0,0,0,0.6);
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--soluk-yesil);
+}
+
+.sim-controls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.sim-controls label {
+    font-size: 15px;
+    color: var(--kemik-rengi);
+}
+
+.sim-controls select {
+    background-color: #111312;
+    color: var(--yazi-rengi);
+    border: 1px solid var(--ana-yesil);
+    padding: 10px 20px;
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   7. ALT BİLGİ (Footer)
+   ========================================================================== */
+footer {
+    background-color: #111312;
+    text-align: center;
+    padding: 30px;
+    color: #606864;
+    font-size: 13px;
+    border-top: 1px solid #272c29;
+}
+/* ==========================================================================
+   JEOLOJİK ÇAĞLAR - TRİAS SAYFASI STİLLERİ
+   ========================================================================== */
+
+.trias-container {
+    max-width: 1000px;
+    margin: 120px auto 40px auto; /* Menünün altında kalmaması için üst boşluk artırıldı */
+    padding: 20px;
+    font-family: sans-serif; /* Ana sayfa fontun neyse ona uyum sağlar */
+}
+
+.cag-header {
+    text-align: center;
+    border-bottom: 2px solid var(--ana-renk, #3e5e38); /* Renk kodu yoksa koruma rengi */
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+}
+
+.cag-header h1 {
+    font-size: 3rem;
+    color: var(--ana-renk, #3e5e38);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.cag-header p {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.icerik-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.Metin-alani {
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.Metin-alani h2 {
+    color: var(--ana-renk, #3e5e38);
+    margin-top: 30px;
+    border-left: 4px solid var(--ana-renk, #3e5e38);
+    padding-left: 10px;
+    font-size: 1.5rem;
+}
+
+.Metin-alani p {
+    margin-bottom: 20px;
+}
+
+.bilgi-karti {
+    background: rgba(62, 94, 56, 0.1);
+    border: 1px solid var(--ana-renk, #3e5e38);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.bilgi-karti h3 {
+    margin-top: 0;
+    color: var(--ana-renk, #3e5e38);
+    text-align: center;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.bilgi-liste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bilgi-liste li {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.95rem;
+}
+
+.bilgi-liste strong {
+    color: var(--ana-renk, #3e5e38);
+}
+
+/* Mobil Uyumluluk Kartı (Ekran küçülürse alt alta gelsinler) */
+@media (max-width: 768px) {
+    .icerik-grid {
+        grid-template-columns: 1fr;
+    }
+    .trias-container {
+        margin-top: 90px;
+    }
+}
+/* ==========================================================================
+   TRİAS SAYFASI VE YEŞİL ARKA PLAN DÜZENLEMELERİ
+   ========================================================================== */
+
+/* Sayfa arka planını yeşil/koyu tonlara zorluyoruz */
+body {
+    background-color: #1e2b19 !important; /* Orman yeşili/koyu tema */
+    color: #e2e8f0 !important; /* Yazılar okunabilir açık renk */
+    margin: 0;
+    padding: 0;
+}
+
+.trias-container {
+    max-width: 1000px;
+    margin: 120px auto 40px auto; 
+    padding: 20px;
+}
+
+.cag-header {
+    text-align: center;
+    border-bottom: 2px solid #3e5e38;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+}
+
+.cag-header h1 {
+    font-size: 3rem;
+    color: #5c8a4f; /* Canlı yeşil tonu */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.icerik-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.Metin-alani h2 {
+    color: #5c8a4f;
+    margin-top: 30px;
+    border-left: 4px solid #3e5e38;
+    padding-left: 10px;
+}
+
+/* 🖼️ Görsel Alanlarının Tasarımı */
+.trias-gorsel {
+    width: 100%;
+    margin: 30px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #3e5e38;
+    background-color: #121a0f; /* Resim yüklenirken boş durmasın diye koyu yeşil arka plan */
+}
+
+.trias-gorsel img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.bilgi-karti {
+    background: rgba(62, 94, 56, 0.2);
+    border: 1px solid #3e5e38;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.bilgi-karti h3 {
+    color: #5c8a4f;
+    text-align: center;
+}
+
+.bilgi-liste li {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.bilgi-liste strong {
+    color: #5c8a4f;
+}
+/* ==========================================================================
+   MENÜ DOKUNULMAZLIK VE KATMAN DÜZENLEMESİ
+   ========================================================================== */
+
+/* Menünün her şeyin üstünde kalması ve tıklanabilmesi için z-index ekledik */
+
+
+/* Sayfa genel arka plan rengi sabitlemesi */
+body {
+    background-color: #1e2b19 !important;
+    color: #e2e8f0 !important;
+}
+/* ==========================================================================
+   🏛️ ANATOMİ & GÜÇ SAYFASI STİLLERİ (ANTİK BRONZ KONSEPTİ)
+   ========================================================================== */
+
+/* Sayfa Genel Alanı ve Üst Boşluk */
+.anatomy-container {
+    max-width: 1200px;
+    margin: 140px auto 50px auto !important; /* Üstteki 140px boşluk kartları menünün altına iter */
+    padding: 20px;
+}
+
+/* Sayfa Başlığı */
+.anatomy-header {
+    text-align: center;
+    margin-bottom: 60px;
+    border-bottom: 1px double #b59468; /* Antik Bronz Çizgi */
+    padding-bottom: 30px;
+}
+
+.anatomy-header h1 {
+    color: #c5a880 !important; /* Antik Pirinç/Altın rengi */
+    font-family: 'Georgia', serif;
+    letter-spacing: 2px;
+    font-size: 2.2rem;
+}
+
+.anatomy-header p {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* İki Sütunlu Dinozor Anatomisi Satırı */
+.dino-anatomy-section {
+    display: grid;
+    grid-template-columns: 1fr 380px; /* Sol metin, Sağ güç kartı */
+    gap: 40px;
+    margin-bottom: 60px;
+    background: rgba(28, 25, 23, 0.4); /* Koyu taş / kütüphane rengi arka plan */
+    border: 1px solid rgba(181, 148, 104, 0.2); /* İncecik bronz kenarlık */
+    border-radius: 8px;
+    padding: 35px;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* Üzerine gelince çok hafif parlasın */
+.dino-anatomy-section:hover {
+    border-color: rgba(181, 148, 104, 0.5);
+    box-shadow: 0 4px 20px rgba(181, 148, 104, 0.05);
+}
+
+/* Sol Taraftaki Bilimsel Metinler */
+.anatomy-text h2 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed rgba(197, 168, 128, 0.3);
+    padding-bottom: 8px;
+}
+
+.anatomy-text p {
+    color: #e2e8f0 !important;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+}
+
+/* Sağ Taraftaki Teknik Güç Kartı */
+.power-stats-card {
+    background: rgba(15, 22, 13, 0.6);
+    border: 1px solid #b59468; /* Antik Pirinç Belirgin Çerçeve */
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.power-stats-card h3 {
+    color: #b59468 !important;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* İstatistik Satırları */
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(181, 148, 104, 0.15);
+    font-size: 0.95rem;
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: #8fa38b;
+    font-weight: bold;
+}
+
+.stat-value {
+    color: #e2e8f0;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: right;
+}
+/* Resim Kutusu Ayarları */
+.anatomy-img-box {
+    width: 100%;
+    height: 180px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.anatomy-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Resim yamulmadan kutuya tam otursun */
+    padding: 10px;
+}
+/* ==========================================================================
+   🌿 BESLENME ZİNCİRİ SAYFASI STİLLERİ
+   ========================================================================== */
+
+/* Genel Konteyner */
+.diet-container {
+    max-width: 1200px;
+    margin: 140px auto 50px auto !important;
+    padding: 20px;
+}
+
+/* Sayfa Başlığı */
+.diet-header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px double #b59468;
+    padding-bottom: 30px;
+}
+
+.diet-header h1 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    letter-spacing: 2px;
+    font-size: 2.2rem;
+}
+
+.diet-header p {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* 📊 Sektör / Kategori Ayırıcı Çizgiler */
+.category-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 50px 0 30px 0;
+}
+
+.category-divider::before, .category-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px dashed rgba(181, 148, 104, 0.4);
+}
+
+.category-divider:not(:empty)::before {
+    margin-right: .25em;
+}
+
+.category-divider:not(:empty)::after {
+    margin-left: .25em;
+}
+
+.category-divider span {
+    color: #b59468 !important;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    padding: 0 15px;
+}
+
+/* İki Sütunlu Kart Düzeni */
+.dino-diet-section {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 40px;
+    margin-bottom: 40px;
+    background: rgba(28, 25, 23, 0.4);
+    border: 1px solid rgba(181, 148, 104, 0.2);
+    border-radius: 8px;
+    padding: 35px;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.dino-diet-section:hover {
+    border-color: rgba(181, 148, 104, 0.5);
+    box-shadow: 0 4px 20px rgba(181, 148, 104, 0.05);
+}
+
+/* Sol Taraf Metinleri */
+.diet-text h2 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed rgba(197, 168, 128, 0.3);
+    padding-bottom: 8px;
+}
+
+.diet-text p {
+    color: #e2e8f0 !important;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+}
+
+/* Sağ Taraf Diyet Kartı */
+.diet-stats-card {
+    background: rgba(20, 16, 13, 0.7);
+    border: 1px solid #b59468;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.diet-stats-card h3 {
+    color: #b59468 !important;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Kart Satırları */
+.diet-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(181, 148, 104, 0.15);
+    font-size: 0.95rem;
+}
+
+.diet-row:last-child {
+    border-bottom: none;
+}
+
+.diet-label {
+    color: #8fa38b;
+    font-weight: bold;
+    padding-right: 10px;
+}
+
+.diet-value {
+    color: #e2e8f0;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: right;
+}
+/* ==========================================================================
+   🔺 PREHİSTORİK BESİN PİRAMİDİ (ÜÇGENİ) STİLLERİ
+   ========================================================================== */
+
+.trophic-pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 60px;
+    padding: 20px;
+}
+
+/* Genel Katman Ayarları */
+.pyramid-layer {
+    text-align: center;
+    padding: 18px;
+    border: 1px solid #b59468; /* Antik Bronz Çerçeve */
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 15px rgba(181, 148, 104, 0.05);
+}
+
+.pyramid-layer:hover {
+    border-color: #c5a880;
+    box-shadow: inset 0 0 20px rgba(197, 168, 128, 0.15), 0 4px 15px rgba(0,0,0,0.5);
+    transform: scale(1.02);
+}
+
+.layer-title {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.layer-desc {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Üçgen Efekti İçin Genişlikler ve Renk Tonları (Yukarıdan Aşağı Genişleyen) */
+.layer-apex {
+    width: 40%;
+    background: rgba(136, 40, 40, 0.25); /* Tepeye hafif yırtıcı kırmızısı */
+    border-color: #882828;
+}
+.layer-apex .layer-title { color: #ff6b6b !important; }
+
+.layer-meso {
+    width: 60%;
+    background: rgba(181, 148, 104, 0.15);
+}
+.layer-meso .layer-title { color: #c5a880 !important; }
+
+.layer-primary-cons {
+    width: 80%;
+    background: rgba(40, 78, 136, 0.15);
+    border-color: #284e88;
+}
+.layer-primary-cons .layer-title { color: #6ba4ff !important; }
+
+.layer-producers {
+    width: 100%;
+    background: rgba(40, 136, 78, 0.15); /* En alta doğa yeşili */
+    border-color: #28884e;
+}
+.layer-producers .layer-title { color: #6bff8b !important; }
+/* ==========================================================================
+   📖 AKADEMİK MAKALE VE BESLENME ZİNCİRİ YENİ STİLLERİ
+   ========================================================================== */
+
+/* Makale Konteyner */
+.article-container {
+    max-width: 900px; /* Okuma kolaylığı için biraz daha dar ve derli toplu */
+    margin: 140px auto 60px auto !important;
+    padding: 0 20px;
+}
+
+/* 🔺 En Üstteki Büyük Görsel Banner Alanı */
+.main-pyramid-banner {
+    width: 100%;
+    background: rgba(20, 16, 13, 0.6);
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.main-pyramid-banner img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.banner-caption {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-top: 12px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* 📝 Makale Metin Alanları */
+.dino-article {
+    background: transparent;
+}
+
+.article-title {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 2.4rem;
+    line-height: 1.3;
+    margin-bottom: 25px;
+    border-bottom: 1px double rgba(181, 148, 104, 0.4);
+    padding-bottom: 20px;
+}
+
+.article-lead {
+    color: #b59468 !important;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 45px;
+}
+
+/* Makale Alt Başlıkları */
+.article-section {
+    margin-bottom: 50px;
+}
+
+.article-section h2 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    border-bottom: 1px dashed rgba(197, 168, 128, 0.2);
+    padding-bottom: 8px;
+}
+
+/* 🖼️ Metin ve Yan Görsel Blok Düzeni */
+.article-block-with-img {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Görselin solda metnin sağda olması istenen bölümler için */
+.article-block-with-img.reverse-layout {
+    flex-direction: row-reverse;
+}
+
+.section-text {
+    flex: 1;
+}
+
+.section-text p {
+    color: #e2e8f0 !important;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.section-text strong {
+    color: #c5a880 !important;
+}
+
+/* Makale İçi Küçük Yan Görseller */
+.section-side-img {
+    width: 280px;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(181, 148, 104, 0.2);
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.section-side-img img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+/* ==========================================================================
+   📖 AKADEMİK MAKALE VE BESLENME ZİNCİRİ YENİ STİLLERİ
+   ========================================================================== */
+
+/* Makale Konteyner */
+.article-container {
+    max-width: 900px; /* Okuma kolaylığı için biraz daha dar ve derli toplu */
+    margin: 140px auto 60px auto !important;
+    padding: 0 20px;
+}
+
+/* 🔺 En Üstteki Büyük Görsel Banner Alanı */
+.main-pyramid-banner {
+    width: 100%;
+    background: rgba(20, 16, 13, 0.6);
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.main-pyramid-banner img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.banner-caption {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-top: 12px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* 📝 Makale Metin Alanları */
+.dino-article {
+    background: transparent;
+}
+
+.article-title {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 2.4rem;
+    line-height: 1.3;
+    margin-bottom: 25px;
+    border-bottom: 1px double rgba(181, 148, 104, 0.4);
+    padding-bottom: 20px;
+}
+
+.article-lead {
+    color: #b59468 !important;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 45px;
+}
+
+/* Makale Alt Başlıkları */
+.article-section {
+    margin-bottom: 50px;
+}
+
+.article-section h2 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    border-bottom: 1px dashed rgba(197, 168, 128, 0.2);
+    padding-bottom: 8px;
+}
+
+/* 🖼️ Metin ve Yan Görsel Blok Düzeni */
+.article-block-with-img {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Görselin solda metnin sağda olması istenen bölümler için */
+.article-block-with-img.reverse-layout {
+    flex-direction: row-reverse;
+}
+
+.section-text {
+    flex: 1;
+}
+
+.section-text p {
+    color: #e2e8f0 !important;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.section-text strong {
+    color: #c5a880 !important;
+}
+
+/* Makale İçi Küçük Yan Görseller */
+.section-side-img {
+    width: 280px;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(181, 148, 104, 0.2);
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.section-side-img img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+/* ==========================================================================
+   📐 BOYUT KARŞILAŞTIRMA LABORATUVARI STİLLERİ
+   ========================================================================== */
+
+/* Genel Konteyner */
+.size-container {
+    max-width: 1200px;
+    margin: 140px auto 60px auto !important;
+    padding: 0 20px;
+}
+
+/* Siber Üst Panel */
+.size-lab-panel {
+    background: rgba(20, 16, 13, 0.7);
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 50px;
+    box-shadow: inset 0 0 20px rgba(181, 148, 104, 0.05);
+}
+
+.size-lab-panel h1 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin: 15px 0 10px 0;
+}
+
+.size-lab-panel p {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* Yanıp Sönen Siber Nokta */
+.panel-status {
+    color: #ff6b6b;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.blink-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff6b6b;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(255, 107, 107, 0); }
+    100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+}
+
+/* Boyut Karşılaştırma Kart Düzeni */
+.size-card {
+    display: grid;
+    grid-template-columns: 450px 1fr; /* Sol taraf görsel, sağ taraf yazı */
+    gap: 40px;
+    background: rgba(28, 25, 23, 0.4);
+    border: 1px solid rgba(181, 148, 104, 0.2);
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 40px;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.size-card:hover {
+    border-color: rgba(181, 148, 104, 0.5);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* Sol Taraf Görsel Alanı (Bembeyaz Ölçek Çizgileri İçin) */
+.size-visual-box {
+    background: #ffffff; /* Ölçek diyagramları beyaz arka planda net görünsün diye */
+    border: 2px solid #b59468;
+    border-radius: 6px;
+    padding: 10px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.size-visual-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Sağ Taraf Bilgi Alanı */
+.size-info-box h2 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.size-info-box p {
+    color: #e2e8f0 !important;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+}
+
+/* Metrik Rozetler (Grid Düzeni) */
+.metric-badge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.badge {
+    background: rgba(20, 16, 13, 0.8);
+    border-left: 3px solid #b59468;
+    padding: 10px 15px;
+    border-radius: 0 4px 4px 0;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.badge strong {
+    color: #c5a880 !important;
+}
+/* ==========================================================================
+   ⏳ FOSİLLEŞME SÜRECİ ZAMAN TÜNELİ STİLLERİ
+   ========================================================================== */
+
+/* Genel Konteyner */
+.fossil-container {
+    max-width: 950px;
+    margin: 140px auto 60px auto !important;
+    padding: 0 20px;
+}
+
+/* Üst Siber Panel */
+.fossil-header-panel {
+    background: rgba(20, 16, 13, 0.7);
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.fossil-header-panel h1 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    margin: 15px 0 10px 0;
+}
+
+.fossil-header-panel p {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.fossil-status {
+    color: #b59468;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Zaman Tüneli Ana Gövdesi (Dikey Çizgi) */
+.fossil-timeline {
+    position: relative;
+    padding-left: 50px; /* Soldaki numara ve çizgi için boşluk */
+}
+
+/* Dikey İnen Asil Bronz Çizgi */
+.fossil-timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: linear-gradient(to bottom, #b59468, rgba(181, 148, 104, 0.1));
+}
+
+/* Zaman Tüneli Her Bir Adım Bloku */
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    display: flex;
+    gap: 30px;
+}
+
+/* Sol Taraftaki Yuvarlak Büyük Numaralar */
+.timeline-number {
+    position: absolute;
+    left: -50px;
+    width: 38px;
+    height: 38px;
+    background: #1c1917;
+    border: 2px solid #b59468;
+    border-radius: 50%;
+    color: #c5a880;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+
+/* Sağ Taraftaki İçerik Kutusu */
+.timeline-content {
+    background: rgba(28, 25, 23, 0.4);
+    border: 1px solid rgba(181, 148, 104, 0.15);
+    border-radius: 6px;
+    padding: 25px;
+    flex-grow: 1;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-content {
+    border-color: rgba(181, 148, 104, 0.4);
+    background: rgba(28, 25, 23, 0.6);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.timeline-content h2 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.timeline-content p {
+    color: #e2e8f0 !important;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* Bilgi ve Uyarı Notu Kutusu */
+.fossil-note {
+    margin-top: 15px;
+    background: rgba(143, 163, 139, 0.08);
+    border-left: 3px solid #8fa38b;
+    padding: 10px 15px;
+    border-radius: 0 4px 4px 0;
+    color: #8fa38b;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+/* ==========================================================================
+   🗺️ TÜRKİYE'DEKİ KEŞİFLER (KAZI RAPORLARI) STİLLERİ
+   ========================================================================== */
+
+/* Genel Konteyner */
+.discovery-container {
+    max-width: 1100px;
+    margin: 140px auto 60px auto !important;
+    padding: 0 20px;
+}
+
+/* Üst Başlık Paneli */
+.discovery-header-panel {
+    background: rgba(20, 16, 13, 0.7);
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.discovery-header-panel h1 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin: 15px 0 10px 0;
+}
+
+.discovery-header-panel p {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.discovery-status {
+    color: #b59468;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* 2'li Rapor Grid Düzeni */
+.discovery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Rapor Kartları */
+.discovery-card {
+    background: rgba(28, 25, 23, 0.4);
+    border: 1px solid rgba(181, 148, 104, 0.15);
+    border-radius: 6px;
+    padding: 30px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.discovery-card:hover {
+    border-color: rgba(181, 148, 104, 0.4);
+    background: rgba(28, 25, 23, 0.6);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Kartların Sol Üstündeki Klas Klasör Rozeti */
+.card-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: #b59468;
+    color: #1c1917;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.discovery-card h2 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+/* Alt Metin (Dönem ve Tür) */
+.discovery-meta {
+    color: #8fa38b !important;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed rgba(181, 148, 104, 0.2);
+    padding-bottom: 8px;
+}
+
+.discovery-card p {
+    color: #e2e8f0 !important;
+    line-height: 1.7;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+/* Konum Bilgisi Alanı */
+.discovery-location {
+    font-size: 0.9rem;
+    color: #b59468 !important;
+    font-style: italic;
+    font-family: 'Courier New', Courier, monospace;
+}
+/* Rapor Kartlarının İçindeki Görsel Alanı */
+.discovery-img-box {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 4px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(181, 148, 104, 0.2);
+    background: #14110f;
+}
+
+.discovery-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Görseli bozmadan kutuya sığdırır */
+    opacity: 0.8;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Karta hover olunca görsel canlansın ve hafif büyüsün */
+.discovery-card:hover .discovery-img-box img {
+    opacity: 1;
+    transform: scale(1.03);
+}
+/* ==========================================================================
+   🎯 DINO-QUIZ STİLLERİ
+   ========================================================================== */
+
+/* Genel Konteyner */
+.quiz-container {
+    max-width: 800px;
+    margin: 140px auto 60px auto !important;
+    padding: 0 20px;
+}
+
+/* Üst Siber Panel */
+.quiz-header-panel {
+    background: rgba(20, 16, 13, 0.7);
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.quiz-header-panel h1 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin: 15px 0 10px 0;
+}
+
+.quiz-header-panel p {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.quiz-status {
+    color: #b59468;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Soru Kartları */
+.question-card {
+    background: rgba(28, 25, 23, 0.4);
+    border: 1px solid rgba(181, 148, 104, 0.15);
+    border-radius: 6px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.question-card h3 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.25rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Şık Butonları */
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-btn {
+    background: rgba(20, 16, 13, 0.6);
+    border: 1px solid rgba(181, 148, 104, 0.2);
+    color: #e2e8f0;
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.option-btn:hover {
+    border-color: #b59468;
+    background: rgba(181, 148, 104, 0.1);
+    transform: translateX(5px);
+}
+
+/* JavaScript Dinamik Durum Renkleri */
+.option-btn.correct {
+    background: rgba(46, 117, 89, 0.2) !important;
+    border-color: #2e7559 !important;
+    color: #63d6a6 !important;
+    font-weight: bold;
+}
+
+.option-btn.wrong {
+    background: rgba(168, 66, 66, 0.2) !important;
+    border-color: #a84242 !important;
+    color: #ff7676 !important;
+}
+
+/* Geri Bildirim Yazıları */
+.feedback {
+    margin-top: 15px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.text-correct { color: #63d6a6; }
+.text-wrong { color: #ff7676; }
+
+/* Sonuç Kutusu */
+.quiz-result-box {
+    display: none; /* İlk başta gizli */
+    background: rgba(181, 148, 104, 0.08);
+    border: 2px solid #b59468;
+    border-radius: 6px;
+    padding: 35px;
+    text-align: center;
+    margin-top: 40px;
+    box-shadow: 0 0 20px rgba(181, 148, 104, 0.1);
+}
+
+.quiz-result-box h2 {
+    color: #b59468 !important;
+    font-family: 'Georgia', serif;
+    margin-top: 0;
+}
+
+.quiz-result-box p {
+    color: #e2e8f0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+/* Yeniden Başlat Butonu */
+.reset-btn {
+    background: #b59468;
+    color: #1c1917;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s ease;
+}
+
+.reset-btn:hover {
+    background: #c5a880;
+}
+/* ==========================================================================
+   📬 İLETİŞİM SAYFASI STİLLERİ
+   ========================================================================== */
+
+/* Genel Konteyner */
+.contact-container {
+    max-width: 1050px;
+    margin: 140px auto 60px auto !important;
+    padding: 0 20px;
+}
+
+/* Üst Siber Panel */
+.contact-header-panel {
+    background: rgba(20, 16, 13, 0.7);
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-header-panel h1 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin: 15px 0 10px 0;
+}
+
+.contact-header-panel p {
+    color: #8fa38b !important;
+    font-style: italic;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.contact-status {
+    color: #b59468;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* İkili Düzen Sarmalayıcı */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+}
+
+/* Sol Blok: Bilgiler */
+.contact-info-box {
+    background: rgba(28, 25, 23, 0.4);
+    border: 1px solid rgba(181, 148, 104, 0.15);
+    border-radius: 6px;
+    padding: 30px;
+}
+
+.contact-info-box h2, .contact-form-box h2 {
+    color: #c5a880 !important;
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.contact-desc {
+    color: #e2e8f0 !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Her bir bilgi satırı */
+.info-item {
+    margin-bottom: 20px;
+}
+
+.info-label {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #b59468;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.info-text {
+    color: #e2e8f0;
+    font-size: 1rem;
+}
+
+/* Sol alttaki ufak uyarı notu */
+.contact-note {
+    margin-top: 30px;
+    background: rgba(181, 148, 104, 0.05);
+    border-left: 2px solid #b59468;
+    padding: 12px 15px;
+    color: #a78bfa; /* Şık hafif mor-mavi bir ton veya uyumlu bir soft renk */
+    color: #8fa38b;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Sağ Blok: Form alanı */
+.contact-form-box {
+    background: rgba(28, 25, 23, 0.5);
+    border: 1px solid rgba(181, 148, 104, 0.2);
+    border-radius: 6px;
+    padding: 30px;
+}
+
+/* Form Elemanları */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #c5a880;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: #14110f;
+    border: 1px solid rgba(181, 148, 104, 0.3);
+    color: #e2e8f0;
+    padding: 12px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #b59468;
+    box-shadow: 0 0 8px rgba(181, 148, 104, 0.2);
+}
+
+/* Form Seçim Kutusu Ayarı */
+.form-group select option {
+    background: #1c1917;
+    color: #e2e8f0;
+}
+
+/* Gönder Butonu */
+.send-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #b59468;
+    color: #b59468;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+}
+
+.send-btn:hover {
+    background: #b59468;
+    color: #1c1917;
+    box-shadow: 0 0 15px rgba(181, 148, 104, 0.3);
+}

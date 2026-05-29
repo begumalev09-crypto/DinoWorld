@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoWorld - İletişim Terminali</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+   <!-- Üst Sabit Menü (Navbar) -->
+    <header>
+        <div class="logo">🦖 DINO<span>WORLD</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Jeolojik Çağlar ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="trias.html">Trias Dönemi</a></li>
+                        <li><a href="jura.html">Jura Dönemi</a></li>
+                        <li><a href="kretasa.html">Kretase Dönemi</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Dino-Laboratuvar ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="anatomi.html">Anatomi & Güç</a></li>
+                        <li><a href="beslenme.html">Beslenme Zinciri</a></li>
+                        <li><a href="boyut.html">Boyut Karşılaştırma</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Fosil Sahası ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="fosillesme.html">Fosilleşme Süreci</a></li>
+                        <li><a href="turkiye-kesifleri.html">Türkiye'deki Keşifler</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="quiz.html">Dino-Quiz</a></li>
+                <li><a href="iletisim.html" class="active">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="contact-container">
+        
+        <!-- 📬 İLETİŞİM ÜST PANEL -->
+        <div class="contact-header-panel">
+            <div class="contact-status"> MERKEZİ VERİ İLETİŞİM TERMİNALİ</div>
+            <h1>PALEONTOLOJİ KÜRSÜSÜ İLE İLETİŞİM</h1>
+            <p>Yeni bir fosil keşfi mi yaptınız? Yoksa projemiz hakkında geri bildirimde mi bulunmak istiyorsunuz?</p>
+        </div>
+
+        <!-- İKİLİ BLOK DÜZENİ -->
+        <div class="contact-wrapper">
+            
+            <!-- SOL BLOK: BİLGİLER -->
+            <div class="contact-info-box">
+                <h2>Kürsü Genel Merkezi</h2>
+                <p class="contact-desc">Mesozoik Arşivleri ve Dijital Paleontoloji Geliştirme Laboratuvarı.</p>
+                
+                <div class="info-item">
+                    <div class="info-label">📍 ENSTİTÜ KONUMU</div>
+                    <div class="info-text">MTA Genel Müdürlüğü / Paleontoloji Müzesi Yanı, Ankara, Türkiye</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">📧 ELEKTRONİK POSTA</div>
+                    <div class="info-text">laboratuvar@dinoworld.org</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">📡 VERİ FREKANSI</div>
+                    <div class="info-text">+90 (312) DINO-KAZI</div>
+                </div>
+
+                <div class="contact-note">
+                    ⚠️ <strong>Not:</strong> Hafta sonları saha kazı çalışmaları yürütüldüğünden dolayı dijital kanallar üzerinden gönderilen raporlara 48 saat içinde geri dönüş sağlanmaktadır.
+                </div>
+            </div>
+
+            <!-- SAĞ BLOK: İLETİŞİM FORMU -->
+            <div class="contact-form-box">
+                <h2>Veri Gönderim Formu</h2>
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('✓ Mesajınız şifreli olarak enstitü veri tabanına iletildi, kaşif!');">
+                    
+                    <div class="form-group">
+                        <label for="name">Adınız ve Soyadınız</label>
+                        <input type="text" id="name" required placeholder="Örn. Profesör Alan Grant">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-Posta Adresiniz</label>
+                        <input type="email" id="email" required placeholder="ornek@eposta.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Mesaj Konusu</label>
+                        <select id="subject">
+                            <option value="fosil">Yeni Fosil Keşfi Bildirimi</option>
+                            <option value="isbirligi">Akademik İş Birliği</option>
+                            <option value="hata">Sistem Veri Hatası Bildirimi</option>
+                            <option value="diger">Diğer Hususlar</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Mesajınız / Rapor Detayı</label>
+                        <textarea id="message" rows="5" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                    </div>
+
+                    <button type="submit" class="send-btn">Terminalden Gönder</button>
+                </form>
+            </div>
+
+        </div>
+
+    </main>
+    <!-- Footer / Alt Bilgi -->
+    <footer>
+        <p>&copy; 2026 DinoWorld Laboratuvarı | Gelişmiş Web Geliştirme Projesi | 2026 Alev Orman </p>
+    </footer>
+
+</body>
+</html>
